@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FormaRotina</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="aplicativo">
+
+        <!-- BARRA LATERAL -->
+        <aside class="barra-lateral">
+
+            <h1>FormaRotina</h1>
+
+            <h2>Categorias</h2>
+
+            <ul class="menu-categorias" id="categorias">
+
+                <li onclick="filtrarTarefas('trabalho')">
+                    <span class="bolinha roxo"></span>
+                    Trabalho
+                </li>
+
+                <li onclick="filtrarTarefas('estudo')">
+                    <span class="bolinha azul"></span>
+                    Estudo
+                </li>
+
+                <li onclick="filtrarTarefas('entretenimento')">
+                    <span class="bolinha vermelho"></span>
+                    Entretenimento
+                </li>
+
+                <li onclick="filtrarTarefas('família')">
+                    <span class="bolinha verde"></span>
+                    Família
+                </li>
+
+            </ul>
+
+            <button class="botao-categoria" onclick="adicionarCategoria()">
+                + Nova Categoria
+            </button>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="conteudo-principal">
+
+            <div class="cabecalho">
+
+                <h2>Minhas Tarefas</h2>
+
+                <button class="botao-adicionar" onclick="adicionarTarefa()">
+                    +
+                </button>
+
+            </div>
+
+            <section class="lista-tarefas" id="listaTarefas"></section>
+
+        </main>
+
+    </div>
+
+    <script src="card.js"></script>
+
+</body>
+
+</html>
