@@ -83,15 +83,15 @@ function concluirTarefa(id) {
     renderizarTarefas();
 }
 
-//adicionar categoria
 function adicionarCategoria() {
 
     const nome = prompt("Nome da nova categoria:");
 
     if (!nome) return;
 
-    const listaCategorias =
-        document.getElementById("categorias");
+    const categoria = nome.toLowerCase().trim();
+
+    const listaCategorias = document.getElementById("categorias");
 
     const cores = [
         "roxo",
@@ -105,21 +105,46 @@ function adicionarCategoria() {
 
     const item = document.createElement("li");
 
-    const categoriaFormatada =
-        nome.toLowerCase().trim();
-
     item.onclick = function () {
-        filtrarTarefas(categoriaFormatada);
+        filtrarTarefas(categoria);
     };
 
     item.innerHTML = `
         <span class="bolinha ${corAleatoria}"></span>
-        ${nome}
+
+        <span>${nome}</span>
+
+        <button
+            class="botao-remover-categoria"
+            onclick="event.stopPropagation(); excluirCategoria(this,'${categoria}')">
+            ✖
+        </button>
     `;
 
     listaCategorias.appendChild(item);
-}
 
+}
+  
+//Excluir categoria
+function excluirCategoria(botao, categoria) {
+
+    if (!confirm("Deseja excluir esta categoria?")) {
+        return;
+    }
+
+    // Remove todas as tarefas da categoria
+    tarefas = tarefas.filter(function (tarefa) {
+        return tarefa.categoria !== categoria;
+    });
+
+    // Remove a categoria da barra lateral
+    botao.parentElement.remove();
+
+    // Volta a mostrar todas as tarefas
+    filtroAtual = "todos";
+
+    renderizarTarefas();
+}
 //mostrar tarefas na tela
 function renderizarTarefas() {
 
