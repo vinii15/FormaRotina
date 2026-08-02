@@ -24,22 +24,46 @@
 
                 <li onclick="filtrarTarefas('trabalho')">
                     <span class="bolinha roxo"></span>
-                    Trabalho
+                    <span>Trabalho</span>
+
+                    <button
+                        class="botao-remover-categoria"
+                        onclick="event.stopPropagation(); excluirCategoria(this,'trabalho')">
+                        ✖
+                    </button>
                 </li>
 
                 <li onclick="filtrarTarefas('estudo')">
                     <span class="bolinha azul"></span>
-                    Estudo
+                    <span>Estudo</span>
+
+                    <button
+                        class="botao-remover-categoria"
+                        onclick="event.stopPropagation(); excluirCategoria(this,'estudo')">
+                        ✖
+                    </button>
                 </li>
 
                 <li onclick="filtrarTarefas('entretenimento')">
                     <span class="bolinha vermelho"></span>
-                    Entretenimento
+                    <span>Entretenimento</span>
+
+                    <button
+                        class="botao-remover-categoria"
+                        onclick="event.stopPropagation(); excluirCategoria(this,'entretenimento')">
+                        ✖
+                    </button>
                 </li>
 
                 <li onclick="filtrarTarefas('família')">
                     <span class="bolinha verde"></span>
-                    Família
+                    <span>Família</span>
+
+                    <button
+                        class="botao-remover-categoria"
+                        onclick="event.stopPropagation(); excluirCategoria(this,'família')">
+                        ✖
+                    </button>
                 </li>
 
             </ul>
